@@ -1,17 +1,130 @@
 import Image from "next/image";
+import { getOptimizedImageUrl } from "@/lib/ImageOptimizer";
 
 export default function Home() {
+  let widthh = 1200;
+  let height = 400;
   return (
     <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
       <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
+        
+        {/* ========== HERO BANNERS ========== */}
+        
+        {/* Banner 1: Main Banner */}
+        <img
           className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
+          src={getOptimizedImageUrl('banner.jpg', { 
+            width: widthh, 
+            quality: height, 
+            format: 'webp' ,
+          })}
+          alt="Main banner"
+          width={1200}
+          height={400}
+        />
+
+        {/* Banner 2: Buy2 Get4 Promotion */}
+        <img
+          className="dark:invert"
+          src={getOptimizedImageUrl('Buy2_Get4_Banner_Folder_1500x500_3f2b8343a7.jpg', { 
+            width: 1200, 
+            quality: 85, 
+            format: 'webp' 
+          })}
+          alt="Buy 2 Get 4 Promotion Banner"
+          width={1200}
+          height={400}
+        />
+
+        {/* Banner 3: Festive Desktop Banner */}
+        <img
+          className="dark:invert"
+          src={getOptimizedImageUrl('FESTIVE_2_DESKTOP_1_b578e24a74.jpg', { 
+            width: 1200, 
+            quality: 85, 
+            format: 'webp' 
+          })}
+          alt="Festive desktop banner"
+          width={1200}
+          height={400}
+        />
+
+        {/* ========== BRAND LOGOS ========== */}
+
+        {/* Logo 1: PNG format */}
+        <img
+          className="dark:invert"
+          src={getOptimizedImageUrl('foxtalimg.png', { 
+            width: 300, 
+            quality: 90, 
+            format: 'webp' 
+          })}
+          alt="Foxtal logo PNG"
           width={180}
           height={38}
-          priority
         />
+
+        {/* Logo 2: WebP format (already optimized) */}
+        <img
+          className="dark:invert"
+          src={getOptimizedImageUrl('foxtalimg.webp', { 
+            width: 300, 
+            quality: 85 
+          })}
+          alt="Foxtal logo WebP"
+          width={180}
+          height={38}
+        />
+
+        {/* Logo 3: JPEG format */}
+        <img
+          className="dark:invert"
+          src={getOptimizedImageUrl('foxtaleimg2.jpg', { 
+            width: 300, 
+            quality: 80, 
+            format: 'avif' 
+          })}
+          alt="Foxtale logo JPEG"
+          width={180}
+          height={38}
+        />
+
+        {/* ========== PRODUCT IMAGES ========== */}
+
+        {/* Product 1: Orange Bottle */}
+        <img
+          className="dark:invert"
+          src={getOptimizedImageUrl('orangebottle.png', { 
+            width: 600, 
+            quality: 85, 
+            format: 'webp' 
+          })}
+          alt="Orange bottle product"
+          width={400}
+          height={400}
+        />
+
+        {/* Product 2: Purple Bottle */}
+        <img
+          className="dark:invert"
+          src={getOptimizedImageUrl('purplebottle.png', { 
+            width: 600, 
+            quality: 85, 
+            format: 'webp' 
+          })}
+          alt="Purple bottle product"
+          width={400}
+          height={400}
+        />
+
+        {/* ========== VIDEO SECTION ========== */}
+
+        <video width="320" height="240" controls preload="none">
+          <source src="/foxtalvideo.mp4" type="video/mp4" />
+        </video>
+
+        {/* ========== INSTRUCTIONAL TEXT ========== */}
+
         <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
           <li className="mb-2 tracking-[-.01em]">
             Get started by editing{" "}
@@ -24,6 +137,8 @@ export default function Home() {
             Save and see your changes instantly.
           </li>
         </ol>
+
+        {/* ========== CALL TO ACTION BUTTONS ========== */}
 
         <div className="flex gap-4 items-center flex-col sm:flex-row">
           <a
@@ -51,6 +166,9 @@ export default function Home() {
           </a>
         </div>
       </main>
+
+      {/* ========== FOOTER ========== */}
+
       <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
         <a
           className="flex items-center gap-2 hover:underline hover:underline-offset-4"
